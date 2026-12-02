@@ -43,7 +43,8 @@ def iri(cls, entity_id):
 # Define function to convert sqlite timestamp to xsd:dateTime string
 def to_iso(timestamp):
     # From format '2024-03-15 10:00:00' to '2024-03-15T10:00:00Z'
-    return timestamp.replace(" ", "T") + "Z"
+    ts = timestamp.replace(" ", "T")
+    return ts if ts.endswith("Z") else ts + "Z"
 
 # Define function to run select queries, and return the rows as a list of dictionaries
 def select(query):

@@ -39,7 +39,8 @@ tbox:ReproductionRun a owl:Class ;
 # Information object branch
 
 tbox:SimulationInput a owl:Class ;
-    rdfs:label "Simulation Input" .
+    rdfs:label "Simulation Input" 
+    skos:definition "information object that a simulation run uses to configure or describe the simulated case" .
 
 tbox:BuildingModel a owl:Class ;
     rdfs:subClassOf tbox:SimulationInput ;
@@ -61,9 +62,8 @@ tbox:ParameterSet a owl:Class ;
     skos:definition "simulation input containing a collection of parameter settings." .
 
 tbox:SimulationParameter a owl:Class ;
-    rdfs:subClassOf tbox:SimulationInput ;
     rdfs:label "Simulation Parameter" ;
-    skos:definition "simulation input containing one individual configurable parameter." .
+    skos:definition "configurable setting that belongs to a parameter set and specifies one input value for a simulation run." .
 
 tbox:SimulationSoftware a owl:Class ;
     rdfs:label "Simulation Software" ;

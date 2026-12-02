@@ -20,12 +20,22 @@ CREATE TABLE SimulationSoftware (
     software_version    VARCHAR(20)
 );
 
+-- SimulationInput: superclass of WeatherData, BuildingModel and ParameterSet.
+-- Each input is stored once here (with its type) and once in its subclass table,
+-- using the same ID, in the same way as SimulationRun and ReproductionRun.
+CREATE TABLE SimulationInput(
+    input_id            VARCHAR(20)     PRIMARY KEY,
+    input_type          VARCHAR(30)     NOT NULL,
+        CHECK (input_type IN ('WeatherData', 'BuildingModel', 'ParameterSet'))
+);
+
 -- WeatherData: stores weather datasets used as simulation input
 -- The relationship SimulationRun → usesWeatherData → WeatherData 
 -- is represented using weather_id as a foreign key in SimulationRun.
 CREATE TABLE WeatherData (
     weather_id          VARCHAR(20)     PRIMARY KEY,
-    weather_location    VARCHAR(100)    NOT NULL
+    weather_location    VARCHAR(100)    NOT NULL,
+    FOREIGN KEY (weather_id) REFERENCES SimulationInput(input_id)
 );
 
 -- BuildingModel: stores the building model used as input to a simulation
@@ -33,7 +43,8 @@ CREATE TABLE WeatherData (
 -- is represented using model_id as a foreign key in SimulationRun.
 CREATE TABLE BuildingModel (
     model_id            VARCHAR(20)     PRIMARY KEY,
-    model_version       VARCHAR(20)
+    model_version       VARCHAR(20),
+    FOREIGN KEY (model_id) REFERENCES SimulationInput(input_id)
 );
 
 -- ParameterSet: stores collections of simulation parameters
@@ -41,7 +52,8 @@ CREATE TABLE BuildingModel (
 -- inside one field, each parameter is represented separately in the SimulationParameter table. 
 CREATE TABLE ParameterSet(
     parameter_set_id    VARCHAR(20)     PRIMARY KEY,
-    parameter_set_name  VARCHAR(100)    NOT NULL
+    parameter_set_name  VARCHAR(100)    NOT NULL,
+    FOREIGN KEY (parameter_set_id) REFERENCES SimulationInput(input_id)
 );
 
 -- SimulationParameter: stores individual parameter values
@@ -93,7 +105,7 @@ CREATE TABLE ReproductionRun (
 -- SimulationRun → producesResult → EnergyResult and EnergyResult → resultOf → SimulationRun 
 CREATE TABLE EnergyResult (
     result_id           VARCHAR(20)     PRIMARY KEY,
-    run_id              VARCHAR(20)     NOT NULL,
+    run_id              VARCHAR(20)     NOT NULL UNIQUE,
     energy_value        DECIMAL(14, 2),
     energy_unit         VARCHAR(10),
     FOREIGN KEY (run_id)            REFERENCES SimulationRun(run_id)

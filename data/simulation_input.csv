@@ -1,0 +1,4 @@
+input_id,input_type
+WEATH-001,WeatherData
+BM-001,BuildingModel
+PSET-001,ParameterSet
