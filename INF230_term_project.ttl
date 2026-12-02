@@ -1,0 +1,345 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+@prefix tbox: <http://example.org/building-energy/ontology#> .
+@prefix abox: <http://example.org/building-energy/data#> .
+
+
+# ============================================================
+# CLASSES
+# ============================================================
+
+# Agent branch
+
+tbox:Researcher a owl:Class ;
+    rdfs:label "Researcher" ;
+    skos:definition "person who performs or investigates building energy simulations." .
+
+
+# Simulation activity branch
+
+tbox:SimulationRun a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ;
+          owl:onProperty tbox:performedBy ;
+          owl:someValuesFrom tbox:Researcher
+        ] ;
+    rdfs:label "Simulation Run" ;
+    skos:definition "specific execution of a building energy simulation." .
+
+tbox:ReproductionRun a owl:Class ;
+    rdfs:subClassOf tbox:SimulationRun ;
+    rdfs:label "Reproduction Run" ;
+    skos:definition "simulation run performed to reproduce a previous simulation run." .
+
+
+# Information object branch
+
+tbox:SimulationInput a owl:Class ;
+    rdfs:label "Simulation Input" .
+
+tbox:BuildingModel a owl:Class ;
+    rdfs:subClassOf tbox:SimulationInput ;
+    rdfs:label "Building Model" ;
+    skos:definition "simulation input containing a digital representation of a building." .
+
+tbox:WeatherData a owl:Class ;
+    rdfs:subClassOf tbox:SimulationInput ;
+    rdfs:label "Weather Data" ;
+    skos:definition "simulation input containing weather information." .
+
+tbox:ParameterSet a owl:Class ;
+    rdfs:subClassOf tbox:SimulationInput ,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf tbox:usesParameterSet ] ;
+          owl:someValuesFrom tbox:SimulationRun
+        ] ;
+    rdfs:label "Parameter Set" ;
+    skos:definition "simulation input containing a collection of parameter settings." .
+
+tbox:SimulationParameter a owl:Class ;
+    rdfs:subClassOf tbox:SimulationInput ;
+    rdfs:label "Simulation Parameter" ;
+    skos:definition "simulation input containing one individual configurable parameter." .
+
+tbox:SimulationSoftware a owl:Class ;
+    rdfs:label "Simulation Software" ;
+    skos:definition "Software used to execute a building energy simulation." .
+
+tbox:EnergyResult a owl:Class ;
+    rdfs:label "Energy Result" ;
+    skos:definition "energy-related result produced by a simulation run." .
+
+
+# ============================================================
+# OBJECT PROPERTIES
+# ============================================================
+
+tbox:performedBy a owl:ObjectProperty ;
+    rdfs:domain tbox:SimulationRun ;
+    rdfs:range tbox:Researcher .
+
+tbox:usesBuildingModel a owl:ObjectProperty ;
+    rdfs:domain tbox:SimulationRun ;
+    rdfs:range tbox:BuildingModel .
+
+tbox:usesWeatherData a owl:ObjectProperty ;
+    rdfs:domain tbox:SimulationRun ;
+    rdfs:range tbox:WeatherData .
+
+tbox:usesParameterSet a owl:ObjectProperty ;
+    rdfs:domain tbox:SimulationRun ;
+    rdfs:range tbox:ParameterSet .
+
+tbox:usesSoftware a owl:ObjectProperty ;
+    rdfs:domain tbox:SimulationRun ;
+    rdfs:range tbox:SimulationSoftware .
+
+tbox:producesResult a owl:ObjectProperty ;
+    owl:inverseOf tbox:resultOf ;
+    rdfs:domain tbox:SimulationRun ;
+    rdfs:range tbox:EnergyResult .
+
+tbox:resultOf a owl:ObjectProperty ;
+    owl:inverseOf tbox:producesResult ;
+    rdfs:domain tbox:EnergyResult ;
+    rdfs:range tbox:SimulationRun .
+
+tbox:hasParameter a owl:ObjectProperty ;
+    owl:inverseOf tbox:parameterOf ;
+    rdfs:domain tbox:ParameterSet ;
+    rdfs:range tbox:SimulationParameter .
+
+tbox:parameterOf a owl:ObjectProperty ,
+        owl:FunctionalProperty ;
+    owl:inverseOf tbox:hasParameter ;
+    rdfs:domain tbox:SimulationParameter ;
+    rdfs:range tbox:ParameterSet .
+
+tbox:reproduces a owl:ObjectProperty ;
+    rdfs:domain tbox:ReproductionRun ;
+    rdfs:range tbox:SimulationRun .
+
+
+# ============================================================
+# DATATYPE PROPERTIES
+# ============================================================
+
+tbox:entityID a owl:DatatypeProperty ,
+        owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+
+tbox:researcherName a owl:DatatypeProperty ;
+    rdfs:domain tbox:Researcher ;
+    rdfs:range xsd:string .
+
+tbox:executionTime a owl:DatatypeProperty ;
+    rdfs:domain tbox:SimulationRun ;
+    rdfs:range xsd:dateTime .
+
+tbox:modelVersion a owl:DatatypeProperty ;
+    rdfs:domain tbox:BuildingModel ;
+    rdfs:range xsd:string .
+
+tbox:weatherLocation a owl:DatatypeProperty ;
+    rdfs:domain tbox:WeatherData ;
+    rdfs:range xsd:string .
+
+tbox:parameterSetName a owl:DatatypeProperty ;
+    rdfs:domain tbox:ParameterSet ;
+    rdfs:range xsd:string .
+
+tbox:parameterName a owl:DatatypeProperty ;
+    rdfs:domain tbox:SimulationParameter ;
+    rdfs:range xsd:string .
+
+tbox:parameterValue a owl:DatatypeProperty ;
+    rdfs:domain tbox:SimulationParameter ;
+    rdfs:range xsd:decimal .
+
+tbox:parameterUnit a owl:DatatypeProperty ;
+    rdfs:domain tbox:SimulationParameter ;
+    rdfs:range xsd:string .
+
+tbox:softwareName a owl:DatatypeProperty ;
+    rdfs:domain tbox:SimulationSoftware ;
+    rdfs:range xsd:string .
+
+tbox:softwareVersion a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tbox:SimulationSoftware ;
+    rdfs:range xsd:string .
+
+tbox:energyValue a owl:DatatypeProperty ;
+    rdfs:domain tbox:EnergyResult ;
+    rdfs:range xsd:decimal .
+
+tbox:energyUnit a owl:DatatypeProperty ;
+    rdfs:domain tbox:EnergyResult ;
+    rdfs:range xsd:string .
+
+
+# ============================================================
+# C.1 RESTRICTIONS
+# ============================================================
+
+# Mandatory datatype property inherited by subclasses
+
+tbox:Researcher rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:entityID ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .
+
+tbox:SimulationRun rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:entityID ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .
+
+tbox:SimulationInput rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:entityID ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .
+
+tbox:SimulationSoftware rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:entityID ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .
+
+tbox:EnergyResult rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:entityID ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .
+
+
+# Every SimulationRun must have a Researcher
+
+tbox:SimulationRun rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:performedBy ;
+    owl:someValuesFrom tbox:Researcher
+] .
+
+
+# Every SimulationRun produces exactly one EnergyResult
+
+tbox:SimulationRun rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:producesResult ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass tbox:EnergyResult
+] .
+
+
+# Every EnergyResult must belong to one SimulationRun
+
+tbox:EnergyResult rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:resultOf ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass tbox:SimulationRun
+] .
+
+
+# Every ReproductionRun reproduces exactly one previous run
+
+tbox:ReproductionRun rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty tbox:reproduces ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass tbox:SimulationRun
+] .
+
+
+# ============================================================
+# C.3 ABOX
+# ============================================================
+
+# --- Researchers (2 nodes) ---
+
+abox:Researcher_Martin a tbox:Researcher ;
+    tbox:entityID "RES-001" ;
+    tbox:researcherName "Martin Thomas Horsch" .
+
+abox:Researcher_Bob a tbox:Researcher ;
+    tbox:entityID "RES-002" ;
+    tbox:researcherName "Bob Smith" .
+
+
+# --- Software (1 node) ---
+
+abox:EnergyPlus_94 a tbox:SimulationSoftware ;
+    tbox:entityID "SOFT-001" ;
+    tbox:softwareName "EnergyPlus" ;
+    tbox:softwareVersion "9.4.0" .
+
+
+# --- Inputs: Weather & Building Model (2 nodes) ---
+
+abox:OsloWeather2024 a tbox:WeatherData ;
+    tbox:entityID "WEATH-001" ;
+    tbox:weatherLocation "Oslo, Norway" .
+
+abox:OfficeBuildingModel_v1 a tbox:BuildingModel ;
+    tbox:entityID "BM-001" ;
+    tbox:modelVersion "v1.2" .
+
+
+# --- Inputs: Parameters & Parameter Set (2 nodes) ---
+
+abox:ParamSet_Baseline a tbox:ParameterSet ;
+    tbox:entityID "PSET-001" ;
+    tbox:parameterSetName "Baseline Heating Setpoint" ;
+    tbox:hasParameter abox:IndoorTempParam .
+
+abox:IndoorTempParam a tbox:SimulationParameter ;
+    tbox:entityID "PARAM-001" ;
+    tbox:parameterName "Indoor Temperature Target" ;
+    tbox:parameterValue "21.0"^^xsd:decimal ;
+    tbox:parameterUnit "Celsius" ;
+    tbox:parameterOf abox:ParamSet_Baseline .
+
+
+# --- Simulation Runs (2 nodes) ---
+
+abox:Run_Baseline_01 a tbox:SimulationRun ;
+    tbox:entityID "RUN-2024-001" ;
+    tbox:executionTime "2024-03-15T10:00:00Z"^^xsd:dateTime ;
+    tbox:performedBy abox:Researcher_Martin ;
+    tbox:usesSoftware abox:EnergyPlus_94 ;
+    tbox:usesWeatherData abox:OsloWeather2024 ;
+    tbox:usesBuildingModel abox:OfficeBuildingModel_v1 ;
+    tbox:usesParameterSet abox:ParamSet_Baseline ;
+    tbox:producesResult abox:Result_Baseline_01 .
+
+abox:Run_Reproduction_01 a tbox:ReproductionRun ;
+    tbox:entityID "RUN-2024-002" ;
+    tbox:executionTime "2024-03-16T14:30:00Z"^^xsd:dateTime ;
+    tbox:performedBy abox:Researcher_Bob ;
+    tbox:usesSoftware abox:EnergyPlus_94 ;
+    tbox:usesWeatherData abox:OsloWeather2024 ;
+    tbox:usesBuildingModel abox:OfficeBuildingModel_v1 ;
+    tbox:usesParameterSet abox:ParamSet_Baseline ;
+    tbox:reproduces abox:Run_Baseline_01 ;
+    tbox:producesResult abox:Result_Reproduction_01 .
+
+
+# --- Energy Results (2 nodes) ---
+
+abox:Result_Baseline_01 a tbox:EnergyResult ;
+    tbox:entityID "RES-OUT-001" ;
+    tbox:energyValue "14250.75"^^xsd:decimal ;
+    tbox:energyUnit "kWh" ;
+    tbox:resultOf abox:Run_Baseline_01 .
+
+abox:Result_Reproduction_01 a tbox:EnergyResult ;
+    tbox:entityID "RES-OUT-002" ;
+    tbox:energyValue "14250.75"^^xsd:decimal ;
+    tbox:energyUnit "kWh" ;
+    tbox:resultOf abox:Run_Reproduction_01 .
