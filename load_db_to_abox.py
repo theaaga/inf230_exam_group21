@@ -1,7 +1,7 @@
 import json
 import sqlite3
 
-db_file = "WorksheetD_group8_Database.db"
+db_file = "energy.db"
 out_file = "ABOX_from_db.jsonld"
 
 # Context (copied from ABOX-file in C.3 to ensure accuracy)

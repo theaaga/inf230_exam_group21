@@ -1,0 +1,191 @@
+{
+  "@context": {
+    "abox": "http://example.org/building-energy/data#",
+    "tbox": "http://example.org/building-energy/ontology#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "entityID": {
+      "@id": "tbox:entityID",
+      "@type": "xsd:string"
+    },
+    "researcherName": {
+      "@id": "tbox:researcherName",
+      "@type": "xsd:string"
+    },
+    "executionTime": {
+      "@id": "tbox:executionTime",
+      "@type": "xsd:dateTime"
+    },
+    "modelVersion": {
+      "@id": "tbox:modelVersion",
+      "@type": "xsd:string"
+    },
+    "weatherLocation": {
+      "@id": "tbox:weatherLocation",
+      "@type": "xsd:string"
+    },
+    "parameterSetName": {
+      "@id": "tbox:parameterSetName",
+      "@type": "xsd:string"
+    },
+    "parameterName": {
+      "@id": "tbox:parameterName",
+      "@type": "xsd:string"
+    },
+    "parameterValue": {
+      "@id": "tbox:parameterValue",
+      "@type": "xsd:decimal"
+    },
+    "parameterUnit": {
+      "@id": "tbox:parameterUnit",
+      "@type": "xsd:string"
+    },
+    "softwareName": {
+      "@id": "tbox:softwareName",
+      "@type": "xsd:string"
+    },
+    "softwareVersion": {
+      "@id": "tbox:softwareVersion",
+      "@type": "xsd:string"
+    },
+    "energyValue": {
+      "@id": "tbox:energyValue",
+      "@type": "xsd:decimal"
+    },
+    "energyUnit": {
+      "@id": "tbox:energyUnit",
+      "@type": "xsd:string"
+    },
+    "performedBy": {
+      "@id": "tbox:performedBy",
+      "@type": "@id"
+    },
+    "usesSoftware": {
+      "@id": "tbox:usesSoftware",
+      "@type": "@id"
+    },
+    "usesWeatherData": {
+      "@id": "tbox:usesWeatherData",
+      "@type": "@id"
+    },
+    "usesBuildingModel": {
+      "@id": "tbox:usesBuildingModel",
+      "@type": "@id"
+    },
+    "usesParameterSet": {
+      "@id": "tbox:usesParameterSet",
+      "@type": "@id"
+    },
+    "producesResult": {
+      "@id": "tbox:producesResult",
+      "@type": "@id"
+    },
+    "resultOf": {
+      "@id": "tbox:resultOf",
+      "@type": "@id"
+    },
+    "hasParameter": {
+      "@id": "tbox:hasParameter",
+      "@type": "@id"
+    },
+    "parameterOf": {
+      "@id": "tbox:parameterOf",
+      "@type": "@id"
+    },
+    "reproduces": {
+      "@id": "tbox:reproduces",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "abox:Researcher_RES-001",
+      "@type": "tbox:Researcher",
+      "entityID": "RES-001",
+      "researcherName": "Martin Thomas Horsch"
+    },
+    {
+      "@id": "abox:Researcher_RES-002",
+      "@type": "tbox:Researcher",
+      "entityID": "RES-002",
+      "researcherName": "Bob Smith"
+    },
+    {
+      "@id": "abox:Software_SOFT-001",
+      "@type": "tbox:SimulationSoftware",
+      "entityID": "SOFT-001",
+      "softwareName": "EnergyPlus",
+      "softwareVersion": "9.4.0"
+    },
+    {
+      "@id": "abox:Weather_WEATH-001",
+      "@type": "tbox:WeatherData",
+      "entityID": "WEATH-001",
+      "weatherLocation": "Oslo, Norway"
+    },
+    {
+      "@id": "abox:BuildingModel_BM-001",
+      "@type": "tbox:BuildingModel",
+      "entityID": "BM-001",
+      "modelVersion": "v1.2"
+    },
+    {
+      "@id": "abox:ParamSet_PSET-001",
+      "@type": "tbox:ParameterSet",
+      "entityID": "PSET-001",
+      "parameterSetName": "Baseline Heating Setpoint",
+      "hasParameter": [
+        "abox:Param_PARAM-001"
+      ]
+    },
+    {
+      "@id": "abox:Param_PARAM-001",
+      "@type": "tbox:SimulationParameter",
+      "entityID": "PARAM-001",
+      "parameterName": "Indoor Temperature Target",
+      "parameterValue": 21.0,
+      "parameterUnit": "Celsius",
+      "parameterOf": "abox:ParamSet_PSET-001"
+    },
+    {
+      "@id": "abox:Run_RUN-2024-001",
+      "@type": "tbox:SimulationRun",
+      "entityID": "RUN-2024-001",
+      "executionTime": "2024-03-15T10:00:00ZZ",
+      "performedBy": "abox:Researcher_RES-001",
+      "usesSoftware": "abox:Software_SOFT-001",
+      "usesWeatherData": "abox:Weather_WEATH-001",
+      "usesBuildingModel": "abox:BuildingModel_BM-001",
+      "usesParameterSet": "abox:ParamSet_PSET-001",
+      "producesResult": "abox:Result_RES-OUT-001"
+    },
+    {
+      "@id": "abox:Run_RUN-2024-002",
+      "@type": "tbox:ReproductionRun",
+      "entityID": "RUN-2024-002",
+      "executionTime": "2024-03-16T14:30:00ZZ",
+      "performedBy": "abox:Researcher_RES-002",
+      "usesSoftware": "abox:Software_SOFT-001",
+      "usesWeatherData": "abox:Weather_WEATH-001",
+      "usesBuildingModel": "abox:BuildingModel_BM-001",
+      "usesParameterSet": "abox:ParamSet_PSET-001",
+      "producesResult": "abox:Result_RES-OUT-002",
+      "reproduces": "abox:Run_RUN-2024-001"
+    },
+    {
+      "@id": "abox:Result_RES-OUT-001",
+      "@type": "tbox:EnergyResult",
+      "entityID": "RES-OUT-001",
+      "energyValue": 14250.75,
+      "energyUnit": "kWh",
+      "resultOf": "abox:Run_RUN-2024-001"
+    },
+    {
+      "@id": "abox:Result_RES-OUT-002",
+      "@type": "tbox:EnergyResult",
+      "entityID": "RES-OUT-002",
+      "energyValue": 14250.75,
+      "energyUnit": "kWh",
+      "resultOf": "abox:Run_RUN-2024-002"
+    }
+  ]
+}

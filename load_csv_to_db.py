@@ -3,7 +3,7 @@ import csv
 import sqlite3
 import sys
 
-DB_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("WorksheetD_group8_Database.db")
+DB_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("energy.db")
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
 LOAD_PLAN = [

@@ -1,0 +1,3 @@
+run_id,execution_time,researcher_id,software_id,weather_id,model_id,parameter_set_id
+RUN-2024-001,2024-03-15T10:00:00Z,RES-001,SOFT-001,WEATH-001,BM-001,PSET-001
+RUN-2024-002,2024-03-16T14:30:00Z,RES-002,SOFT-001,WEATH-001,BM-001,PSET-001
