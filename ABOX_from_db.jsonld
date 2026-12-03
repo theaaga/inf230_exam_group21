@@ -134,7 +134,8 @@
       "entityID": "PSET-001",
       "parameterSetName": "Baseline Heating Setpoint",
       "hasParameter": [
-        "abox:Param_PARAM-001"
+        "abox:Param_PARAM-001",
+        "abox:Param_PARAM-002"
       ]
     },
     {
@@ -144,6 +145,15 @@
       "parameterName": "Indoor Temperature Target",
       "parameterValue": 21.0,
       "parameterUnit": "Celsius",
+      "parameterOf": "abox:ParamSet_PSET-001"
+    },
+    {
+      "@id": "abox:Param_PARAM-002",
+      "@type": "tbox:SimulationParameter",
+      "entityID": "PARAM-002",
+      "parameterName": "Ventilation Rate",
+      "parameterValue": 0.5,
+      "parameterUnit": "ACH",
       "parameterOf": "abox:ParamSet_PSET-001"
     },
     {
