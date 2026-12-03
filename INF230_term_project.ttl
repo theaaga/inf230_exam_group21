@@ -39,7 +39,7 @@ tbox:ReproductionRun a owl:Class ;
 # Information object branch
 
 tbox:SimulationInput a owl:Class ;
-    rdfs:label "Simulation Input" 
+    rdfs:label "Simulation Input" ;
     skos:definition "information object that a simulation run uses to configure or describe the simulated case" .
 
 tbox:BuildingModel a owl:Class ;
